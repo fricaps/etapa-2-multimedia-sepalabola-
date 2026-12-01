@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "descripcion": "Archivo de restricciones de EduRural (Fase 2). Define limites de cache, peso de paquetes multimedia y politicas de red/bateria sin reescribir codigo. Los tamanos estan en MB (1 MB = 1048576 bytes).",
+  "modo": "offline-first",
+  "deteccionPerfil": {
+    "descripcion": "El perfil se elige solo segun la RAM total del telefono. Si no se puede leer la RAM se usa el perfil de baja RAM (el mas conservador).",
+    "umbralRamMB": 3072,
+    "perfilBajaRAM": "A_1GB",
+    "perfilAltaRAM": "B_8GB",
+    "permitirForzarPerfil": true
+  },
+  "red": {
+    "timeoutMs": 10000,
+    "maxReintentos": 5,
+    "tamanoLoteSync": 10
+  },
+  "descargaDiferida": {
+    "bateriaMinima": 0.2,
+    "permitirEnRedLenta": true
+  },
+  "multimedia": {
+    "calidadImagen": 0.6,
+    "videoAlturaMaxPx": 360
+  },
+  "perfiles": {
+    "A_1GB": {
+      "etiqueta": "Perfil A (1 GB RAM)",
+      "ramGB": 1,
+      "cacheMaxMB": 50,
+      "paqueteMaxMB": 5,
+      "intervaloSyncSegundos": 1800
+    },
+    "B_8GB": {
+      "etiqueta": "Perfil B (8 GB RAM)",
+      "ramGB": 8,
+      "cacheMaxMB": 300,
+      "paqueteMaxMB": 25,
+      "intervaloSyncSegundos": 900
+    }
+  }
+}
